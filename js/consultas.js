@@ -19,6 +19,11 @@ window.onLayoutReady = function () {
     const selectOdontologo = document.getElementById("odontologoId");
     const selectCita = document.getElementById("citaId");
     const selectFiltroPaciente = document.getElementById("filtroPaciente");
+    const pacienteExpediente = Number(new URLSearchParams(location.search).get("pacienteId"));
+    const puedeEditar = ["Administrador", "Odontologo"].includes(Api.getUsuario()?.rol);
+    const btnNueva = document.getElementById("btnNueva");
+    const btnGuardar = form.querySelector('[type="submit"]');
+    btnNueva.hidden = !puedeEditar;
 
     let pacientesCache = [];
     let odontologosCache = [];
@@ -49,11 +54,11 @@ window.onLayoutReady = function () {
     async function cargarCatalogos() {
         try {
             const [pacientes, odontologos] = await Promise.all([
-                Api.get("/pacientes?activo=true&tamano=100"),
+                Api.listarPacientes(),
                 Api.get("/usuarios/odontologos")
             ]);
 
-            pacientesCache = pacientes.items;
+            pacientesCache = pacientes;
             odontologosCache = odontologos;
 
             // Select del filtro
@@ -64,7 +69,7 @@ window.onLayoutReady = function () {
 
             // Select del modal
             selectPaciente.innerHTML = '<option value="">Seleccione…</option>' +
-                pacientesCache.map(p =>
+                pacientesCache.filter(p => p.activo).map(p =>
                     `<option value="${p.id}">${esc(p.nombres)} ${esc(p.apellidos)}</option>`
                 ).join("");
 
@@ -136,8 +141,8 @@ window.onLayoutReady = function () {
                             <i class="bi bi-folder2-open"></i>
                         </button>
                         <button class="btn btn-sm btn-outline-primary"
-                                data-accion="editar" data-id="${c.id}" title="Editar">
-                            <i class="bi bi-pencil"></i>
+                                data-accion="editar" data-id="${c.id}" title="${puedeEditar ? "Editar" : "Ver consulta"}">
+                            <i class="bi ${puedeEditar ? "bi-pencil" : "bi-eye"}"></i>
                         </button>
                     </td>
                 </tr>
@@ -204,7 +209,7 @@ window.onLayoutReady = function () {
     // Modal: nueva / editar
     // ────────────────────────────────────────────
 
-    document.getElementById("btnNueva").addEventListener("click", () => {
+    btnNueva.addEventListener("click", () => {
         abrirNueva();
     });
 
@@ -225,6 +230,11 @@ window.onLayoutReady = function () {
         // El paciente y odontólogo no están bloqueados
         selectPaciente.disabled = false;
         selectCita.disabled = false;
+        selectPaciente.querySelector('option[data-historico]')?.remove();
+        if (pacienteExpediente) {
+            selectPaciente.value = pacienteExpediente;
+            if (selectPaciente.value) selectPaciente.dispatchEvent(new Event("change"));
+        }
 
         modal.show();
     }
@@ -258,6 +268,7 @@ window.onLayoutReady = function () {
                 `/citas?pacienteId=${pacienteId}&desde=${desde}&hasta=${hasta}&tamano=100`
             );
 
+            if (selectPaciente.disabled || selectPaciente.value !== String(pacienteId)) return;
             // Filtramos las que ya están atendidas (no se pueden asociar)
             // y las canceladas/no asistió
             citasPacienteCache = data.items.filter(c =>
@@ -294,8 +305,14 @@ window.onLayoutReady = function () {
         try {
             const c = await Api.get("/consultas/" + id);
 
-            document.getElementById("tituloModal").textContent = "Editar consulta";
+            document.getElementById("tituloModal").textContent = puedeEditar ? "Editar consulta" : "Detalle de consulta";
             document.getElementById("consultaId").value = c.id;
+            selectPaciente.querySelector('option[data-historico]')?.remove();
+            if (!Array.from(selectPaciente.options).some(opcion => Number(opcion.value) === c.pacienteId)) {
+                const opcion = new Option(c.pacienteNombre, c.pacienteId);
+                opcion.dataset.historico = "";
+                selectPaciente.add(opcion);
+            }
             selectPaciente.value = c.pacienteId;
             selectOdontologo.value = c.odontologoId;
 
@@ -329,6 +346,10 @@ window.onLayoutReady = function () {
             document.getElementById("observaciones").value = c.observaciones ?? "";
 
             ocultarErrores();
+            if (!puedeEditar) {
+                form.querySelectorAll("input, textarea, select").forEach(campo => { campo.disabled = true; });
+                if (btnGuardar) btnGuardar.hidden = true;
+            }
             modal.show();
         } catch (err) {
             if (err.status !== 401)
@@ -341,6 +362,7 @@ window.onLayoutReady = function () {
     // ────────────────────────────────────────────
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (!puedeEditar) return;
         ocultarErrores();
 
         const id = document.getElementById("consultaId").value;
@@ -502,6 +524,16 @@ window.onLayoutReady = function () {
     // ────────────────────────────────────────────
     (async () => {
         await cargarCatalogos();
+        if (Number.isSafeInteger(pacienteExpediente) && pacienteExpediente > 0) {
+            const enlace = document.getElementById("volverExpediente");
+            enlace.href = "historia-medica.html?pacienteId=" + pacienteExpediente;
+            enlace.hidden = false;
+            selectFiltroPaciente.value = pacienteExpediente;
+            estado.filtros.pacienteId = String(pacienteExpediente);
+            for (const campo of ["desde", "hasta"]) estado.filtros[campo] = "";
+            document.getElementById("filtroDesde").value = "";
+            document.getElementById("filtroHasta").value = "";
+        }
         cargar();
     })();
 };

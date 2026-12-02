@@ -31,7 +31,9 @@ const Api = {
         };
 
         let body;
-        if (opciones.body !== undefined) {
+        if (opciones.body instanceof FormData) {
+            body = opciones.body;
+        } else if (opciones.body !== undefined) {
             headers["Content-Type"] = "application/json";
             body = typeof opciones.body === "string"
                 ? opciones.body
@@ -75,13 +77,13 @@ const Api = {
 
         let data = null;
         const ct = response.headers.get("content-type") || "";
-        if (ct.includes("application/json")) {
+        if (!(response.ok && opciones.blob) && (ct.includes("/json") || ct.includes("+json"))) {
             data = await response.json().catch(() => null);
         }
 
         if (!response.ok) {
             const mensaje =
-                (data && (data.mensaje || data.title || data.detail)) ||
+                (data && (data.mensaje || Object.values(data.errors || data.errores || {}).flat().join(" ") || data.detail || data.title)) ||
                 `Error ${response.status}`;
             const error = new Error(mensaje);
             error.status = response.status;
@@ -89,7 +91,22 @@ const Api = {
             throw error;
         }
 
-        return data;
+        return opciones.blob ? response.blob() : data;
+    },
+
+    async listarPacientes({ soloActivos = false } = {}) {
+        const items = [];
+        const filtros = new URLSearchParams({ tamano: 100 });
+        if (soloActivos) filtros.set("activo", "true");
+        let pagina = 1;
+        let totalPaginas;
+        do {
+            filtros.set("pagina", pagina++);
+            const datos = await this.get("/pacientes?" + filtros);
+            items.push(...datos.items);
+            totalPaginas = datos.totalPaginas;
+        } while (pagina <= totalPaginas);
+        return items;
     },
 
     // Atajos

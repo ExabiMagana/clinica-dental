@@ -7,23 +7,24 @@
 
     <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="lib/bootstrap-icons/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/estilos.css?v=ayuda-1">
+    <script src="js/ayuda.js?v=1" defer></script>
 </head>
-<body class="bg-light d-flex align-items-center min-vh-100">
+<body class="login-page position-relative d-flex align-items-center min-vh-100 pt-5 pb-4">
+<button type="button" class="btn btn-sm btn-outline-primary position-absolute top-0 end-0 m-2" id="btnAyudaPantalla"
+        aria-haspopup="dialog" aria-controls="ayudaPantalla">
+    <i class="bi bi-question-circle" aria-hidden="true"></i> Ayuda
+</button>
 
 <div class="container">
     <div class="login-container">
 
-        <div class="text-center mb-4">
-            <i class="bi bi-clipboard2-pulse login-logo"></i>
-            <h3 class="mt-2 mb-0">Clínica Dental</h3>
-            <p class="text-muted">Sistema de gestión</p>
-        </div>
-
         <div class="card shadow-sm border-0">
             <div class="card-body p-4">
 
-                <h5 class="mb-4 text-center">Iniciar sesión</h5>
+                <img class="login-logo mb-3" src="img/logo-clinica-julio-salinas.jpg" width="816" height="352"
+                     alt="Clínica dental Dr. Julio Salinas">
+                <h1 class="h5 mb-4 text-center">Iniciar sesión</h1>
 
                 <div id="alertaError" class="alert alert-danger d-none"></div>
                 <div id="alertaExpirado" class="alert alert-warning d-none">

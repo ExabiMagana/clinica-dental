@@ -1,0 +1,133 @@
+.odontogram-app #odontogramaMensaje:empty,
+.odontogram-app #resultadoComparacion:empty {
+    display: none;
+}
+
+.odontogram-app #resultadoComparacion ul {
+    margin-bottom: 0;
+}
+
+.odontogram-app .tool-palette:not([hidden]) {
+    display: flex;
+}
+
+.odontogram-app .tool-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.odontogram-app .tool-chip i {
+    width: .55rem;
+    height: .55rem;
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 50%;
+    background-color: var(--c);
+}
+
+.odontogram-app .tool-chip:hover i,
+.odontogram-app .tool-chip.active i {
+    border-color: #fff;
+}
+
+.odontogram-app .odontogram {
+    display: grid;
+    gap: .75rem;
+    padding: .75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.odontogram-app .tooth-row {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    min-width: 638px;
+}
+
+.odontogram-app .tooth {
+    flex: 1 1 0;
+    min-width: 38px;
+    max-width: 52px;
+    padding: 2px;
+    color: var(--bs-secondary-color);
+    background: transparent;
+    border: 0;
+    border-radius: var(--bs-border-radius);
+}
+
+.odontogram-app .tooth:hover,
+.odontogram-app .tooth.active {
+    color: var(--bs-primary-text-emphasis);
+    background: var(--bs-primary-bg-subtle);
+}
+
+.odontogram-app .tooth:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: -2px;
+}
+
+.odontogram-app .tn {
+    display: block;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.odontogram-app .tooth[data-estado] .tn::after {
+    content: "";
+    display: inline-block;
+    width: .45rem;
+    height: .45rem;
+    margin-left: .2rem;
+    border: 1px solid var(--bs-secondary);
+    border-radius: 50%;
+    background: var(--estado-dental, var(--bs-secondary));
+}
+
+.odontogram-app .odontogram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.odontogram-app .surf {
+    cursor: pointer;
+}
+
+.odontogram-app .surf:hover {
+    opacity: .65;
+}
+
+.odontogram-app .preview-title {
+    display: block;
+    margin-bottom: .5rem;
+}
+
+.odontogram-app .preview-image-frame {
+    position: relative;
+    display: block;
+    width: min(140px, 100%);
+    margin: .5rem auto;
+    line-height: 0;
+}
+
+.odontogram-app .preview-tooth {
+    display: block;
+    width: 100%;
+}
+
+.odontogram-app .preview-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.odontogram-app .preview-list {
+    margin: .5rem 0 0;
+    padding: 0;
+    color: var(--bs-secondary-color);
+    list-style: none;
+}

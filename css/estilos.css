@@ -1,16 +1,80 @@
+:root {
+    --clinica-marino: #202d70;
+    --clinica-marino-oscuro: #192458;
+    --clinica-azul-claro: #75a0cc;
+    --clinica-fondo: #f1f5fa;
+    --clinica-realce: #e6eef8;
+    --bs-primary: var(--clinica-marino);
+    --bs-primary-rgb: 32, 45, 112;
+    --bs-primary-text-emphasis: var(--clinica-marino-oscuro);
+    --bs-primary-bg-subtle: var(--clinica-realce);
+    --bs-primary-border-subtle: #b8cfe5;
+    --bs-link-color: var(--clinica-marino);
+    --bs-link-color-rgb: var(--bs-primary-rgb);
+    --bs-link-hover-color-rgb: 25, 36, 88;
+    --bs-border-color: #dbe5f0;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--clinica-marino);
+    --bs-btn-border-color: var(--clinica-marino);
+    --bs-btn-hover-bg: var(--clinica-marino-oscuro);
+    --bs-btn-hover-border-color: var(--clinica-marino-oscuro);
+    --bs-btn-active-bg: var(--clinica-marino-oscuro);
+    --bs-btn-active-border-color: var(--clinica-marino-oscuro);
+    --bs-btn-disabled-bg: var(--clinica-marino);
+    --bs-btn-disabled-border-color: var(--clinica-marino);
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--clinica-marino);
+    --bs-btn-border-color: var(--clinica-marino);
+    --bs-btn-hover-bg: var(--clinica-marino);
+    --bs-btn-hover-border-color: var(--clinica-marino);
+    --bs-btn-active-bg: var(--clinica-marino-oscuro);
+    --bs-btn-active-border-color: var(--clinica-marino-oscuro);
+    --bs-btn-disabled-color: var(--clinica-marino);
+    --bs-btn-disabled-border-color: var(--clinica-marino);
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+
+.pagination {
+    --bs-pagination-active-bg: var(--clinica-marino);
+    --bs-pagination-active-border-color: var(--clinica-marino);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--clinica-azul-claro);
+    box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .16);
+}
+
+.form-check-input:checked {
+    background-color: var(--clinica-marino);
+    border-color: var(--clinica-marino);
+}
+
 body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 /* ───── Login ───── */
+.login-page {
+    background: var(--clinica-fondo);
+}
+
 .login-container {
     max-width: 420px;
     margin: 0 auto;
 }
 
 .login-logo {
-    font-size: 3.5rem;
-    color: #0d6efd;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
 }
 
 /* ───── Layout base ───── */
@@ -21,8 +85,8 @@ body {
 
 .sidebar {
     width: 240px;
-    background: #1f2d3d;
-    color: #cfd8dc;
+    background: var(--clinica-marino-oscuro);
+    color: #e1eaf5;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
@@ -39,6 +103,15 @@ body {
     gap: .5rem;
 }
 
+.sidebar-logo {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    border-radius: var(--bs-border-radius);
+}
+
 .sidebar-menu {
     list-style: none;
     margin: 0;
@@ -51,14 +124,14 @@ body {
     align-items: center;
     gap: .75rem;
     padding: .6rem 1.25rem;
-    color: #cfd8dc;
+    color: #e1eaf5;
     text-decoration: none;
     font-size: .93rem;
 }
 
 .sidebar-menu a:hover,
 .sidebar-menu a.active {
-    background: #2c3e50;
+    background: #304783;
     color: #fff;
 }
 
@@ -72,7 +145,7 @@ body {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
-    background: #f5f7fb;
+    background: var(--clinica-fondo);
     min-width: 0;
 }
 
@@ -86,6 +159,7 @@ body {
 }
 
 .topbar h1 {
+    color: var(--clinica-marino);
     font-size: 1.1rem;
     margin: 0;
 }
@@ -100,6 +174,171 @@ body {
 .content {
     padding: 1.25rem;
     flex-grow: 1;
+}
+
+.ayuda-dialogo {
+    width: min(34rem, calc(100% - 1.5rem));
+    max-height: calc(100% - 1.5rem);
+}
+
+.ayuda-dialogo::backdrop {
+    background-color: rgba(25, 36, 88, .45);
+}
+
+.ayuda-dialogo dd:last-child {
+    margin-bottom: 0;
+}
+
+.layout-menu-toggle,
+.layout-menu-close,
+.layout-menu-backdrop {
+    display: none;
+}
+
+@media screen and (max-width: 991.98px) {
+    .layout {
+        flex-direction: column;
+        background: var(--clinica-fondo);
+    }
+
+    .main {
+        width: 100%;
+    }
+
+    .layout-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 44px;
+        min-height: 44px;
+        font-size: 1.4rem;
+        line-height: 1;
+    }
+
+    .topbar {
+        gap: .5rem;
+        padding: .5rem .75rem;
+    }
+
+    .topbar h1 {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .topbar-user {
+        min-width: 0;
+        max-width: 48%;
+    }
+
+    .topbar-user > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .topbar-user > i {
+        display: none;
+    }
+
+    .topbar-user > button {
+        flex-shrink: 0;
+        width: 44px;
+        min-height: 44px;
+    }
+
+    .sidebar {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 1041;
+        width: min(18rem, 85vw);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .menu-abierto .sidebar {
+        display: flex;
+    }
+
+    .layout-menu-close {
+        display: inline-block;
+        flex-shrink: 0;
+        padding: .75rem;
+    }
+
+    .menu-abierto .layout-menu-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1040;
+        background: rgba(0, 0, 0, .45);
+    }
+
+    body:has(#app-layout.menu-abierto) {
+        overflow: hidden;
+    }
+
+    .sidebar-menu {
+        padding-block: .25rem;
+    }
+
+    .sidebar-menu a {
+        min-height: 44px;
+        gap: .5rem;
+        padding-inline: .75rem;
+    }
+
+    .content {
+        padding: .75rem;
+        overflow-wrap: break-word;
+    }
+
+    .content .card-header.d-flex,
+    .content .card-footer.d-flex,
+    .content .pagination {
+        flex-wrap: wrap;
+        gap: .35rem;
+    }
+
+    .content .table-responsive table :is(th, td):last-child .btn {
+        white-space: nowrap;
+    }
+
+    .content .table-responsive td.text-end {
+        white-space: nowrap;
+    }
+
+    .content .calendario-header,
+    .content .calendario-body {
+        min-width: 900px;
+    }
+}
+
+@media screen and (max-width: 575.98px) {
+    .content .form-control,
+    .content .form-select,
+    .modal .form-control,
+    .modal .form-select {
+        min-width: 0;
+        font-size: 1rem;
+    }
+
+    .content dialog {
+        width: calc(100% - 1.5rem) !important;
+        max-height: calc(100% - 1.5rem);
+    }
+
+    .content dialog form > label:not(.form-check),
+    #formPassword > label {
+        display: block;
+    }
+
+    .content .table-responsive .btn-sm {
+        min-width: 40px;
+        min-height: 40px;
+    }
 }
 
 /* ═══════════════════════════════════════════════
@@ -144,11 +383,11 @@ body {
 }
 
 .calendario-header .col-dia.hoy {
-    background: #e7f1ff;
+    background: var(--clinica-realce);
 }
 
 .calendario-header .col-dia.hoy .numero-dia {
-    color: #0d6efd;
+    color: var(--clinica-marino);
 }
 
 .calendario-header .col-dia.fuera {
@@ -225,7 +464,7 @@ body {
     text-overflow: ellipsis;
 }
 
-.cita-bloque.estado-programada   { background: #0d6efd; }
+.cita-bloque.estado-programada   { background: var(--clinica-marino); }
 .cita-bloque.estado-confirmada   { background: #0dcaf0; color: #000; }
 .cita-bloque.estado-atendida     { background: #198754; }
 .cita-bloque.estado-cancelada    { background: #adb5bd; }
@@ -257,5 +496,5 @@ body {
 }
 
 .calendario-grid .celda:hover {
-    background: #f0f6ff;
+    background: var(--clinica-realce);
 }

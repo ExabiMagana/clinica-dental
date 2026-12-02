@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Usuarios | Clínica Dental</title>
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
+    <script src="../js/ayuda.js?v=1" defer></script>
+</head>
+<body>
+<div id="app-layout"></div>
+<div id="app-contenido" hidden>
+    <form id="filtros" class="card border-0 shadow-sm mb-3" aria-label="Filtros de usuarios">
+        <div class="card-body">
+            <div class="row g-2 align-items-end">
+                <div class="col-sm-6 col-xl-4">
+                    <label class="form-label mb-1" for="filtroBusqueda">Buscar</label>
+                    <input class="form-control" id="filtroBusqueda" name="busqueda" type="search" placeholder="Usuario, nombre o correo">
+                </div>
+                <div class="col-sm-6 col-xl-2">
+                    <label class="form-label mb-1" for="filtro-rolId">Rol</label>
+                    <select class="form-select" id="filtro-rolId" name="rolId"></select>
+                </div>
+                <div class="col-sm-6 col-xl-2">
+                    <label class="form-label mb-1" for="filtro-activo">Estado</label>
+                    <select class="form-select" id="filtro-activo" name="activo"><option value="">Todos</option><option value="true">Activos</option><option value="false">Inactivos</option></select>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search" aria-hidden="true"></i> Buscar
+                    </button>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <button type="reset" class="btn btn-outline-secondary w-100">
+                        <i class="bi bi-x-circle" aria-hidden="true"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+    <section class="card border-0 shadow-sm" aria-labelledby="tituloListado">
+        <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
+            <div>
+                <span id="tituloListado">Listado de usuarios</span>
+                <span class="badge bg-secondary" id="totalModulo" aria-label="Total de registros" hidden></span>
+            </div>
+            <div id="nuevoGrupo" hidden>
+                <button type="button" class="btn btn-sm btn-success" id="nuevo">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i> Nuevo usuario
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive py-4 text-center text-muted" id="resultado" aria-live="polite">Cargando…</div>
+        <div class="card-footer bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center" id="paginacionModulo" hidden></div>
+    </section>
+    <dialog class="rounded border p-4 shadow w-100" id="editor" style="max-width: 40rem" aria-labelledby="editorTitulo">
+        <h2 class="h5" id="editorTitulo">Usuario</h2>
+        <form>
+            <label class="form-label">Nombre de usuario<input class="form-control" name="nombreUsuario" required minlength="3" maxlength="50"></label>
+            <label class="form-label">Nombre completo<input class="form-control" name="nombreCompleto" required maxlength="150"></label>
+            <label class="form-label">Correo<input class="form-control" name="email" type="email" required maxlength="150"></label>
+            <label class="form-label">Contraseña inicial<input class="form-control" name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+            <label class="form-label">Rol<select class="form-select" name="rolId" required></select></label>
+            <label class="form-check"><input name="activo" class="form-check-input" type="checkbox" checked> Activo</label>
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-outline-secondary" data-cerrar>Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog class="rounded border p-4 shadow w-100" id="editorPassword" style="max-width: 40rem" aria-labelledby="editorPasswordTitulo">
+        <h2 class="h5" id="editorPasswordTitulo">Restablecer contraseña</h2>
+        <form>
+            <label class="form-label">Nueva contraseña<input class="form-control" name="passwordNueva" type="password" required minlength="8" autocomplete="new-password"></label>
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Actualizar contraseña</button>
+                <button type="button" class="btn btn-outline-secondary" data-cerrar>Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+</div>
+<script src="../js/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/toast.js"></script>
+<script src="../js/layout.js?v=ayuda-1"></script>
+<script src="../js/modulos.js"></script>
+<script src="../js/usuarios.js"></script>
+<script>
+    Layout.render({ seccion: "usuarios", titulo: "Usuarios" });
+</script>
+</body>
+</html>

@@ -7,7 +7,8 @@
 
     <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
+    <script src="../js/ayuda.js?v=1" defer></script>
 </head>
 <body>
 
@@ -127,6 +128,26 @@
             </div>
         </div>
     </div>
+    <div class="row g-3 mt-1">
+        <div class="col-lg-6">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <h2 class="fs-6 fw-semibold mb-0">Citas de los últimos seis meses</h2>
+                    <a class="btn btn-sm btn-outline-primary" href="reportes.html#citas">Ver reporte</a>
+                </div>
+                <div class="card-body" id="graficoCitas" aria-live="polite">Cargando…</div>
+            </section>
+        </div>
+        <div class="col-lg-6">
+            <section class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <h2 class="fs-6 fw-semibold mb-0">Pacientes nuevos este año</h2>
+                    <a class="btn btn-sm btn-outline-primary" href="reportes.html#pacientes">Ver reporte</a>
+                </div>
+                <div class="card-body" id="graficoPacientes" aria-live="polite">Cargando…</div>
+            </section>
+        </div>
+    </div>
 </div>
 
 <script src="../js/bootstrap/bootstrap.bundle.min.js"></script>
@@ -134,7 +155,8 @@
 <script src="../js/api.js"></script>
 <script src="../js/auth.js"></script>
 <script src="../js/toast.js"></script>
-<script src="../js/layout.js"></script>
+<script src="../js/layout.js?v=ayuda-1"></script>
+<script src="../js/graficos-reportes.js"></script>
 <script>
     
     // 1. Esta función se ejecuta cuando el layout está montado
@@ -146,10 +168,39 @@
         }
 
         cargarResumen();
+        if (Auth.estaLogueado()) {
+            const hoy = new Date();
+            const desde = new Date(hoy.getFullYear(), hoy.getMonth() - 5, 1);
+            const periodo = new URLSearchParams({
+                desde: desde.toLocaleDateString("sv-SE"),
+                hasta: hoy.toLocaleDateString("sv-SE")
+            });
+            cargarGrafico("graficoCitas", "/reportes/citas-por-periodo?" + periodo, (datos) => {
+                const porMes = new Map(GraficosReportes.mensual(datos));
+                return Array.from({ length: 6 }, (_, indice) => {
+                    const fecha = new Date(desde.getFullYear(), desde.getMonth() + indice, 1);
+                    const mes = fecha.toLocaleDateString("sv-SE").slice(0, 7);
+                    return [mes, porMes.get(mes) ?? 0];
+                });
+            });
+            cargarGrafico("graficoPacientes", "/reportes/pacientes-nuevos-por-mes?anio=" + hoy.getFullYear(),
+                (datos) => GraficosReportes.mensual(datos).slice(0, hoy.getMonth() + 1));
+        }
     };
 
     // 2. Renderizar layout
     Layout.render({ seccion: "dashboard", titulo: "Dashboard" });
+
+    async function cargarGrafico(id, ruta, filas) {
+        const destino = document.getElementById(id);
+        try {
+            const datos = filas(await Api.get(ruta));
+            if (datos.some(([, valor]) => valor > 0)) destino.replaceChildren(GraficosReportes.barras(datos));
+            else destino.textContent = "Sin registros en el período.";
+        } catch (error) {
+            destino.textContent = error.message;
+        }
+    }
 
     async function cargarResumen() {
         const alerta = document.getElementById("alertaError");

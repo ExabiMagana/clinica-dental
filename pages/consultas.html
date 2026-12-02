@@ -7,13 +7,15 @@
 
     <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
+    <script src="../js/ayuda.js?v=1" defer></script>
 </head>
 <body>
 
 <div id="app-layout"></div>
 
 <div id="app-contenido" style="display:none;">
+    <a class="btn btn-outline-secondary btn-sm mb-3" id="volverExpediente" hidden>Volver al expediente</a>
 
     <!-- Filtros -->
     <div class="card border-0 shadow-sm mb-3">
@@ -187,7 +189,7 @@
 <script src="../js/api.js"></script>
 <script src="../js/auth.js"></script>
 <script src="../js/toast.js"></script>
-<script src="../js/layout.js"></script>
+<script src="../js/layout.js?v=ayuda-1"></script>
 <script src="../js/consultas.js"></script>
 <script>
     Layout.render({ seccion: "consultas", titulo: "Consultas" });

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reportes | Clínica Dental</title>
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
+    <link rel="stylesheet" href="../css/reportes.css">
+    <script src="../js/ayuda.js?v=1" defer></script>
+</head>
+<body>
+<div id="app-layout"></div>
+<div id="app-contenido" hidden>
+    <form id="filtros" class="card border-0 shadow-sm mb-3" aria-label="Filtros de reportes">
+        <div class="card-body">
+            <div class="row g-2 align-items-end">
+                <div class="col-sm-6 col-xl-3">
+                    <label class="form-label mb-1" for="filtro-desde">Desde</label>
+                    <input class="form-control" id="filtro-desde" name="desde" type="date">
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <label class="form-label mb-1" for="filtro-hasta">Hasta</label>
+                    <input class="form-control" id="filtro-hasta" name="hasta" type="date">
+                </div>
+                <div class="col-sm-6 col-xl-2">
+                    <label class="form-label mb-1" for="filtro-anio">Año de altas</label>
+                    <input class="form-control" id="filtro-anio" name="anio" type="number" min="2000" max="2100" required>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search" aria-hidden="true"></i> Consultar
+                    </button>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <button type="reset" class="btn btn-outline-secondary w-100">
+                        <i class="bi bi-x-circle" aria-hidden="true"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3 d-print-none">
+        <div class="nav nav-tabs flex-grow-1" id="pestanasReportes" role="tablist" aria-label="Tipos de reporte"></div>
+        <div class="gap-2" id="accionesReportes" hidden>
+            <button class="btn btn-sm btn-outline-secondary" type="button" id="imprimirReporte" disabled>
+                <i class="bi bi-printer" aria-hidden="true"></i> Imprimir
+            </button>
+            <button class="btn btn-sm btn-outline-primary" type="button" id="exportarReporte" disabled>
+                <i class="bi bi-download" aria-hidden="true"></i> Exportar CSV
+            </button>
+        </div>
+    </div>
+    <div class="tab-content" id="resultado"></div>
+
+</div>
+<script src="../js/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/toast.js"></script>
+<script src="../js/layout.js?v=ayuda-1"></script>
+<script src="../js/modulos.js"></script>
+<script src="../js/graficos-reportes.js"></script>
+<script src="../js/reportes.js"></script>
+<script>
+    Layout.render({ seccion: "reportes", titulo: "Reportes" });
+</script>
+</body>
+</html>

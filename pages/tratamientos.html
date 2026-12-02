@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tratamientos | Clínica Dental</title>
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
+    <script src="../js/ayuda.js?v=1" defer></script>
+</head>
+<body>
+<div id="app-layout"></div>
+<div id="app-contenido" hidden>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3" id="cabeceraExpediente" hidden>
+        <h2 class="h4 mb-0" id="contextoPaciente"></h2>
+        <a id="volverExpediente" class="btn btn-outline-secondary btn-sm" hidden>Volver al expediente</a>
+    </div>
+    <form id="filtros" class="card border-0 shadow-sm mb-3" aria-label="Filtros de tratamientos">
+        <div class="card-body">
+            <div class="row g-2 align-items-end">
+                <div class="col-sm-6 col-xl-2">
+                    <label class="form-label mb-1" for="filtroBusqueda">Buscar</label>
+                    <input class="form-control" id="filtroBusqueda" name="busqueda" type="search" placeholder="Descripción u observaciones">
+                </div>
+                <div class="col-sm-6 col-xl-2">
+                    <label class="form-label mb-1" for="filtro-pacienteId">Paciente</label>
+                    <select class="form-select" id="filtro-pacienteId" name="pacienteId"></select>
+                </div>
+                <div class="col-sm-6 col-xl-2">
+                    <label class="form-label mb-1" for="filtro-tipoTratamientoId">Tipo</label>
+                    <select class="form-select" id="filtro-tipoTratamientoId" name="tipoTratamientoId"></select>
+                </div>
+                <div class="col-sm-6 col-xl-2">
+                    <label class="form-label mb-1" for="filtro-estadoTratamientoId">Estado</label>
+                    <select class="form-select" id="filtro-estadoTratamientoId" name="estadoTratamientoId"></select>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search" aria-hidden="true"></i> Buscar
+                    </button>
+                </div>
+                <div class="col-6 col-xl-2">
+                    <button type="reset" class="btn btn-outline-secondary w-100">
+                        <i class="bi bi-x-circle" aria-hidden="true"></i> Limpiar
+                    </button>
+                </div>
+                <div class="col-12">
+                    <label class="form-check mb-0">
+                        <input type="checkbox" class="form-check-input" name="pendientes" value="1">
+                        Solo pendientes globales
+                    </label>
+                </div>
+            </div>
+        </div>
+    </form>
+    <section class="card border-0 shadow-sm" aria-labelledby="tituloListado">
+        <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
+            <div>
+                <span id="tituloListado">Listado de tratamientos</span>
+                <span class="badge bg-secondary" id="totalModulo" aria-label="Total de registros" hidden></span>
+            </div>
+            <div id="nuevoGrupo" hidden>
+                <button type="button" class="btn btn-sm btn-success" id="nuevo">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i> Nuevo tratamiento
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive py-4 text-center text-muted" id="resultado" aria-live="polite">Cargando…</div>
+        <div class="card-footer bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center" id="paginacionModulo" hidden></div>
+    </section>
+    <dialog class="rounded border p-4 shadow w-100" id="editor" style="max-width: 40rem" aria-labelledby="editorTitulo">
+        <h2 class="h5" id="editorTitulo">Tratamiento</h2>
+        <form>
+            <label class="form-label">Paciente<select class="form-select" name="pacienteId" required></select></label>
+            <label class="form-label">Consulta<select class="form-select" name="consultaId" ></select></label>
+            <label class="form-label">Tipo<select class="form-select" name="tipoTratamientoId" required></select></label>
+            <label class="form-label">Diente FDI<input class="form-control" name="numeroDiente" pattern="[1-4][1-8]" maxlength="2"></label>
+            <label class="form-label">Fecha de inicio<input class="form-control" name="fechaInicio" type="date" required></label>
+            <label class="form-label">Fecha estimada de fin<input class="form-control" name="fechaEstimadaFin" type="date"></label>
+            <label class="form-label">Costo<input class="form-control" name="costo" type="number" min="0" max="999999.99" step=".01"></label>
+            <label class="form-label d-block">Descripción<textarea class="form-control" name="descripcion" rows="2"></textarea></label>
+            <label class="form-label d-block">Observaciones<textarea class="form-control" name="observaciones" rows="2"></textarea></label>
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-outline-secondary" data-cerrar>Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog class="rounded border p-4 shadow w-100" id="editorEstado" style="max-width: 40rem" aria-labelledby="editorEstadoTitulo">
+        <h2 class="h5" id="editorEstadoTitulo">Cambiar estado del tratamiento</h2>
+        <form>
+            <label class="form-label">Estado<select class="form-select" name="estadoTratamientoId" required></select></label>
+            <label class="form-label d-block">Observaciones<textarea class="form-control" name="observaciones" rows="2"></textarea></label>
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Actualizar estado</button>
+                <button type="button" class="btn btn-outline-secondary" data-cerrar>Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+</div>
+<script src="../js/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/toast.js"></script>
+<script src="../js/layout.js?v=ayuda-1"></script>
+<script src="../js/modulos.js"></script>
+<script src="../js/tratamientos.js"></script>
+<script>
+    Layout.render({ seccion: "tratamientos", titulo: "Tratamientos" });
+</script>
+</body>
+</html>

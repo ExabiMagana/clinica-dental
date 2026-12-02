@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Configuración | Clínica Dental</title>
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
+    <script src="../js/ayuda.js?v=1" defer></script>
+</head>
+<body>
+<div id="app-layout"></div>
+<div id="app-contenido" hidden>
+    <section class="card border-0 shadow-sm mb-3"><div class="card-body"><h2 class="h5">Mi perfil</h2><dl id="miPerfil" class="mb-0" aria-live="polite">Cargando…</dl></div></section>
+    <section class="card border-0 shadow-sm" id="seguridad" hidden><div class="card-body"><h2 class="h5">Cambiar contraseña</h2><form id="formPassword">
+    <label class="form-label">Contraseña actual<input class="form-control" name="passwordActual" type="password" required autocomplete="current-password"></label>
+        <label class="form-label">Nueva contraseña<input class="form-control" name="passwordNueva" type="password" required minlength="8" autocomplete="new-password"></label>
+        <div>
+        <button type="submit" class="btn btn-primary">Cambiar contraseña</button></div></form></div></section>
+</div>
+<script src="../js/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/toast.js"></script>
+<script src="../js/layout.js?v=ayuda-1"></script>
+<script src="../js/modulos.js"></script>
+<script src="../js/configuracion.js"></script>
+<script>
+    Layout.render({ seccion: "configuracion", titulo: "Configuración" });
+</script>
+</body>
+</html>

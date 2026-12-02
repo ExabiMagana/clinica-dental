@@ -1,0 +1,34 @@
+@media print {
+    .sidebar,
+    .topbar,
+    #filtros {
+        display: none !important;
+    }
+
+    .layout,
+    .main {
+        display: block;
+        min-height: 0;
+        background: #fff;
+    }
+
+    .content {
+        padding: 0;
+    }
+
+    #resultado .card {
+        box-shadow: none !important;
+    }
+
+    #resultado .table-responsive {
+        overflow: visible;
+    }
+
+    #resultado tr {
+        break-inside: avoid;
+    }
+
+    #resultado .progress {
+        print-color-adjust: exact;
+    }
+}

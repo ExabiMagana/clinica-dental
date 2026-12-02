@@ -19,6 +19,16 @@ window.onLayoutReady = function () {
     const iconoGuardar = document.getElementById("iconoGuardar");
     const textoGuardar = document.getElementById("textoGuardar");
     const infoGuardado = document.getElementById("infoGuardado");
+    const puedeEditar = ["Administrador", "Odontologo"].includes(Api.getUsuario()?.rol);
+    btnGuardar.hidden = !puedeEditar;
+    btnGuardar.disabled = true;
+    txtObservaciones.readOnly = !puedeEditar;
+    const enlaces = document.getElementById("enlacesExpediente");
+    enlaces.querySelectorAll("a").forEach((enlace) => {
+        const url = new URL(enlace.href);
+        url.searchParams.set("pacienteId", pacienteId);
+        enlace.href = url.href;
+    });
 
     // Guardamos el catálogo original por id para saber el tipo al enviar
     let preguntasPorId = {};
@@ -42,6 +52,13 @@ window.onLayoutReady = function () {
             txtObservaciones.value = historia.observacionesGenerales ?? "";
 
             renderPreguntas(historia.respuestas);
+            enlaces.classList.replace("d-none", "d-flex");
+            btnGuardar.disabled = !puedeEditar;
+            if (!puedeEditar) {
+                contenedorPreguntas.querySelectorAll("input, select, textarea").forEach((campo) => {
+                    campo.disabled = true;
+                });
+            }
         } catch (err) {
             if (err.status === 401) return;
             if (err.status === 404) {

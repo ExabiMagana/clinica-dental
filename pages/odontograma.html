@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odontograma — Clínica Dental</title>
+    <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
+    <link rel="stylesheet" href="odontograma/assets/css/styles.css">
+    <script src="../js/ayuda.js?v=1" defer></script>
+</head>
+<body>
+<div id="app-layout"></div>
+<div id="app-contenido" hidden>
+    <div class="odontogram-app">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="h4 mb-0" id="odontogramaPaciente"></h2>
+                <small class="text-muted" id="odontogramaVersion"></small>
+            </div>
+            <a class="btn btn-sm btn-outline-secondary" href="pacientes.html" id="volverExpediente">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> <span id="textoVolverExpediente">Volver a pacientes</span>
+            </a>
+        </div>
+
+        <p class="alert alert-secondary py-2" id="odontogramaMensaje" role="status">Cargando odontograma…</p>
+
+        <section class="card border-0 shadow-sm mb-3" id="odontogramaControles" aria-labelledby="tituloVersiones" hidden>
+            <h2 class="card-header bg-white fs-6 fw-normal" id="tituloVersiones">Versiones del odontograma</h2>
+            <div class="card-body">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-6">
+                        <label class="form-label mb-1" for="versionVista">Versión visible</label>
+                        <select class="form-select" id="versionVista"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label mb-1" for="versionComparar">Comparar con otra versión</label>
+                        <div class="input-group">
+                            <select class="form-select" id="versionComparar"></select>
+                            <button class="btn btn-outline-primary" id="comparar" type="button">
+                                <i class="bi bi-arrow-left-right" aria-hidden="true"></i> Comparar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="resultadoComparacion" class="small mt-3 bg-light border rounded p-2" aria-live="polite"></div>
+                <div class="mt-3">
+                    <label class="form-label mb-1" for="observacionesVersion">Observaciones de la versión</label>
+                    <textarea class="form-control" id="observacionesVersion" maxlength="1000" rows="2"></textarea>
+                </div>
+                <div class="d-flex justify-content-end">
+                    <button class="btn btn-primary mt-3" id="guardarVersion" type="button" hidden>
+                        <i class="bi bi-save" aria-hidden="true"></i> Guardar nueva versión
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-3 align-items-start" id="odontogramaWorkspace" hidden>
+            <div class="col-xl-9">
+                <section class="card border-0 shadow-sm" aria-labelledby="map-title">
+                    <div class="card-header bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                        <h2 class="fs-6 fw-normal mb-0" id="map-title">Dientes permanentes</h2>
+                        <button class="btn btn-sm btn-outline-secondary" id="clear-odontogram" data-odontogram-clear type="button" hidden>
+                            <i class="bi bi-x-circle" aria-hidden="true"></i> Limpiar todo
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div id="tool-palette" class="tool-palette flex-wrap gap-2 mb-3" data-odontogram-palette aria-label="Condiciones dentales"></div>
+                        <p class="d-lg-none small text-muted mb-2">Desliza hacia los lados para ver todos los dientes.</p>
+                        <div class="odontogram border rounded bg-light" id="dental-map" data-odontogram role="group" aria-label="Dientes permanentes" tabindex="0"></div>
+                        <ul class="list-inline small text-muted mb-0 mt-3" aria-label="Caras del diente">
+                            <li class="list-inline-item"><strong>V</strong> Vestibular</li>
+                            <li class="list-inline-item"><strong>L</strong> Lingual / palatina</li>
+                            <li class="list-inline-item"><strong>M</strong> Mesial</li>
+                            <li class="list-inline-item"><strong>D</strong> Distal</li>
+                            <li class="list-inline-item"><strong>O</strong> Oclusal / incisal</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-xl-3">
+                <section class="card border-0 shadow-sm" aria-labelledby="preview-title">
+                    <h2 class="card-header bg-white fs-6 fw-normal" id="preview-title">Detalle del diente</h2>
+                    <div class="card-body">
+                        <div class="preview-card text-center small" id="tooth-preview" data-odontogram-preview aria-live="polite"></div>
+                        <div id="detalleDental" class="border-top pt-3 mt-3" hidden>
+                            <label class="form-label mb-1" for="estadoDental">Estado dental</label>
+                            <select class="form-select mb-2" id="estadoDental"></select>
+                            <label class="form-label mb-1" for="notaDental">Observación del diente</label>
+                            <textarea class="form-control" id="notaDental" maxlength="300" rows="2"></textarea>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/layout.js?v=ayuda-1"></script>
+<script>
+    Layout.render({ seccion: "pacientes", titulo: "Odontograma" });
+</script>
+<script src="odontograma/assets/js/app.js"></script>
+<script src="../js/odontograma.js"></script>
+</body>
+</html>

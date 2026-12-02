@@ -78,12 +78,12 @@ window.onLayoutReady = function () {
         try {
             const [estados, pacientes, odontologos] = await Promise.all([
                 Api.get("/citas/estados"),
-                Api.get("/pacientes?activo=true&tamano=100"),
+                Api.listarPacientes({ soloActivos: true }),
                 Api.get("/usuarios/odontologos")
             ]);
 
             estadosCita = estados;
-            pacientesCache = pacientes.items;
+            pacientesCache = pacientes;
             odontologosCache = odontologos;
 
             selectFiltroEstado.innerHTML = '<option value="">Todos</option>' +
@@ -462,7 +462,12 @@ window.onLayoutReady = function () {
     // Toggle vista Lista / Calendario
     // ════════════════════════════════════════════
 
-    function aplicarVista(vista) {
+    function aplicarVista(vista, guardarPreferencia = false) {
+        const esCalendario = vista === "calendario";
+        document.getElementById("navegacionSemana").hidden = !esCalendario;
+        document.getElementById("tituloSemana").hidden = !esCalendario;
+        document.getElementById("btnVistaCalendario").setAttribute("aria-pressed", String(esCalendario));
+        document.getElementById("btnVistaLista").setAttribute("aria-pressed", String(!esCalendario));
         if (vista === "calendario") {
             vistaCalendario.style.display = "";
             vistaLista.style.display = "none";
@@ -477,11 +482,11 @@ window.onLayoutReady = function () {
             cargarHoy();
             cargarLista();
         }
-        localStorage.setItem("agenda_vista", vista);
+        if (guardarPreferencia) localStorage.setItem("agenda_vista", vista);
     }
 
-    document.getElementById("btnVistaCalendario").addEventListener("click", () => aplicarVista("calendario"));
-    document.getElementById("btnVistaLista").addEventListener("click", () => aplicarVista("lista"));
+    document.getElementById("btnVistaCalendario").addEventListener("click", () => aplicarVista("calendario", true));
+    document.getElementById("btnVistaLista").addEventListener("click", () => aplicarVista("lista", true));
 
     document.getElementById("btnSemanaAnterior").addEventListener("click", () => {
         calendarState.fechaInicio.setDate(calendarState.fechaInicio.getDate() - 7);
@@ -829,8 +834,7 @@ window.onLayoutReady = function () {
     (async () => {
         await cargarCatalogos();
 
-        // Vista guardada por el usuario, por defecto Calendario
-        const vistaGuardada = localStorage.getItem("agenda_vista") || "calendario";
-        aplicarVista(vistaGuardada);
+        const vistaInicial = matchMedia("(max-width: 991.98px)").matches ? "lista" : "calendario";
+        aplicarVista(localStorage.getItem("agenda_vista") || vistaInicial);
     })();
 };
