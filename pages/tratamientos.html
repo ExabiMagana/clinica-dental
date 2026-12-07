@@ -7,16 +7,17 @@
     <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
-    <script src="../js/ayuda.js?v=1" defer></script>
+    <link rel="stylesheet" href="../css/formularios-clinicos.css?v=2">
+    <script src="../js/ayuda.js?v=2" defer></script>
 </head>
 <body>
 <div id="app-layout"></div>
 <div id="app-contenido" hidden>
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3" id="cabeceraExpediente" hidden>
         <h2 class="h4 mb-0" id="contextoPaciente"></h2>
-        <a id="volverExpediente" class="btn btn-outline-secondary btn-sm" hidden>Volver al expediente</a>
     </div>
-    <form id="filtros" class="card border-0 shadow-sm mb-3" aria-label="Filtros de tratamientos">
+    <div id="navegacionPaciente"></div>
+    <form id="filtros" class="filtros-clinicos card border-0 shadow-sm mb-3" aria-label="Filtros de tratamientos">
         <div class="card-body">
             <div class="row g-2 align-items-end">
                 <div class="col-sm-6 col-xl-2">
@@ -69,33 +70,95 @@
         <div class="table-responsive py-4 text-center text-muted" id="resultado" aria-live="polite">Cargando…</div>
         <div class="card-footer bg-white d-flex flex-wrap gap-2 justify-content-between align-items-center" id="paginacionModulo" hidden></div>
     </section>
-    <dialog class="rounded border p-4 shadow w-100" id="editor" style="max-width: 40rem" aria-labelledby="editorTitulo">
-        <h2 class="h5" id="editorTitulo">Tratamiento</h2>
-        <form>
-            <label class="form-label">Paciente<select class="form-select" name="pacienteId" required></select></label>
-            <label class="form-label">Consulta<select class="form-select" name="consultaId" ></select></label>
-            <label class="form-label">Tipo<select class="form-select" name="tipoTratamientoId" required></select></label>
-            <label class="form-label">Diente FDI<input class="form-control" name="numeroDiente" pattern="[1-4][1-8]" maxlength="2"></label>
-            <label class="form-label">Fecha de inicio<input class="form-control" name="fechaInicio" type="date" required></label>
-            <label class="form-label">Fecha estimada de fin<input class="form-control" name="fechaEstimadaFin" type="date"></label>
-            <label class="form-label">Costo<input class="form-control" name="costo" type="number" min="0" max="999999.99" step=".01"></label>
-            <label class="form-label d-block">Descripción<textarea class="form-control" name="descripcion" rows="2"></textarea></label>
-            <label class="form-label d-block">Observaciones<textarea class="form-control" name="observaciones" rows="2"></textarea></label>
-            <div class="d-flex gap-2 mt-3">
-                <button type="submit" class="btn btn-primary">Guardar</button>
-                <button type="button" class="btn btn-outline-secondary" data-cerrar>Cancelar</button>
+    <dialog class="dialogo-clinico border-0 rounded-3 shadow p-0" id="editor" aria-labelledby="editorTitulo">
+        <form class="formulario-clinico">
+            <header class="modal-header">
+                <h2 class="h5 mb-0" id="editorTitulo">Tratamiento</h2>
+            </header>
+            <div class="modal-body">
+                <fieldset class="formulario-bloque">
+                    <legend><i class="bi bi-person-lines-fill" aria-hidden="true"></i> Paciente y procedimiento</legend>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="tratPaciente">Paciente *</label>
+                            <select class="form-select" id="tratPaciente" name="pacienteId" required></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="tratConsulta">Consulta asociada</label>
+                            <select class="form-select" id="tratConsulta" name="consultaId" aria-describedby="ayudaTratConsulta"></select>
+                            <div class="form-text" id="ayudaTratConsulta">Opcional. Vincula el tratamiento con una atención ya registrada.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="tratTipo">Tipo de tratamiento *</label>
+                            <select class="form-select" id="tratTipo" name="tipoTratamientoId" required aria-describedby="ayudaTratTipo"></select>
+                            <div class="form-text" id="ayudaTratTipo">Elige Otros para agregar un tipo al catálogo.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="tratDiente">Pieza dental</label>
+                            <input class="form-control" id="tratDiente" name="numeroDiente" pattern="(?:[1-4][1-8]|[5-8][1-5])" maxlength="2" inputmode="numeric" aria-describedby="ayudaTratDiente">
+                            <div class="form-text" id="ayudaTratDiente">Usa el número del odontograma, por ejemplo 16. Déjalo vacío si no aplica.</div>
+                        </div>
+                        <label class="col-12 form-label" id="campoOtroTratamiento" hidden>Nombre del nuevo tratamiento
+                            <input class="form-control" name="otroTipo" maxlength="100">
+                        </label>
+                    </div>
+                </fieldset>
+                <fieldset class="formulario-bloque">
+                    <legend><i class="bi bi-calendar-range" aria-hidden="true"></i> Plazos y costo</legend>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label" for="tratInicio">Fecha de inicio *</label>
+                            <input class="form-control" id="tratInicio" name="fechaInicio" type="date" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="tratFin">Fecha estimada de fin</label>
+                            <input class="form-control" id="tratFin" name="fechaEstimadaFin" type="date">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="tratCosto">Costo</label>
+                            <input class="form-control" id="tratCosto" name="costo" type="number" min="0" max="999999.99" step=".01">
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="formulario-bloque">
+                    <legend><i class="bi bi-journal-text" aria-hidden="true"></i> Detalle y seguimiento</legend>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="tratDescripcion">Descripción</label>
+                            <textarea class="form-control" id="tratDescripcion" name="descripcion" rows="2"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="tratObservaciones">Observaciones</label>
+                            <textarea class="form-control" id="tratObservaciones" name="observaciones" rows="2"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
             </div>
+            <footer class="modal-footer formulario-pie">
+                <div class="d-flex flex-wrap gap-2 me-auto" id="enlacesTratamiento"></div>
+                <button type="button" class="btn btn-outline-secondary" data-cerrar>Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar tratamiento</button>
+            </footer>
         </form>
     </dialog>
-    <dialog class="rounded border p-4 shadow w-100" id="editorEstado" style="max-width: 40rem" aria-labelledby="editorEstadoTitulo">
-        <h2 class="h5" id="editorEstadoTitulo">Cambiar estado del tratamiento</h2>
-        <form>
-            <label class="form-label">Estado<select class="form-select" name="estadoTratamientoId" required></select></label>
-            <label class="form-label d-block">Observaciones<textarea class="form-control" name="observaciones" rows="2"></textarea></label>
-            <div class="d-flex gap-2 mt-3">
-                <button type="submit" class="btn btn-primary">Actualizar estado</button>
-                <button type="button" class="btn btn-outline-secondary" data-cerrar>Cancelar</button>
+    <dialog class="dialogo-clinico dialogo-clinico-breve border-0 rounded-3 shadow p-0" id="editorEstado" aria-labelledby="editorEstadoTitulo">
+        <form class="formulario-clinico">
+            <header class="modal-header">
+                <h2 class="h5 mb-0" id="editorEstadoTitulo">Cambiar estado del tratamiento</h2>
+            </header>
+            <div class="modal-body">
+                <fieldset class="formulario-bloque">
+                    <legend><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Avance del tratamiento</legend>
+                    <label class="form-label" for="tratEstado">Nuevo estado *</label>
+                    <select class="form-select" id="tratEstado" name="estadoTratamientoId" required></select>
+                    <label class="form-label mt-3" for="tratNotaEstado">Observaciones del cambio</label>
+                    <textarea class="form-control" id="tratNotaEstado" name="observaciones" rows="2"></textarea>
+                </fieldset>
             </div>
+            <footer class="modal-footer formulario-pie">
+                <button type="button" class="btn btn-outline-secondary" data-cerrar>Cancelar</button>
+                <button type="submit" class="btn btn-primary">Actualizar estado</button>
+            </footer>
         </form>
     </dialog>
 </div>
@@ -105,8 +168,9 @@
 <script src="../js/auth.js"></script>
 <script src="../js/toast.js"></script>
 <script src="../js/layout.js?v=ayuda-1"></script>
-<script src="../js/modulos.js"></script>
-<script src="../js/tratamientos.js"></script>
+<script src="../js/modulos.js?v=2"></script>
+<script src="../js/ficha-clinica.js?v=4"></script>
+<script src="../js/tratamientos.js?v=7b"></script>
 <script>
     Layout.render({ seccion: "tratamientos", titulo: "Tratamientos" });
 </script>

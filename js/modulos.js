@@ -18,16 +18,14 @@ const Modulos = {
         return valor ? new Intl.DateTimeFormat("es-SV").format(new Date(valor)) : "—";
     },
 
-    expediente(pacientes, filtro) {
+    expediente(pacientes, filtro, seccion) {
         const paciente = pacientes.find((item) => item.id === this.pacienteId);
         if (!paciente) return;
         filtro.value = paciente.id;
         filtro.selectedOptions[0].defaultSelected = true;
         this.campo("cabeceraExpediente").hidden = false;
         this.campo("contextoPaciente").textContent = `${paciente.nombres} ${paciente.apellidos}`;
-        const volver = this.campo("volverExpediente");
-        volver.href = "historia-medica.html?pacienteId=" + paciente.id;
-        volver.hidden = false;
+        this.campo("navegacionPaciente").replaceChildren(FichaClinica.navegacion(paciente.id, seccion));
     },
 
     editor(id, guardar) {

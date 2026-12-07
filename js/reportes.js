@@ -10,6 +10,7 @@ window.onLayoutReady = () => {
     const imprimir = ui.campo("imprimirReporte");
     const exportar = ui.campo("exportarReporte");
     const admin = ui.tieneRol("Administrador");
+    ui.campo("alcanceReporte").hidden = !ui.tieneRol("Odontologo");
     const mensual = GraficosReportes.mensual;
     const grupos = [
         { id: "citas", titulo: "Citas", reportes: [
@@ -197,8 +198,18 @@ window.onLayoutReady = () => {
         const acciones = ui.campo("accionesReportes");
         acciones.hidden = false;
         acciones.classList.add("d-flex");
-        imprimir.addEventListener("click", () => {
-            if (!imprimir.disabled) window.print();
+        imprimir.addEventListener("click", async () => {
+            if (imprimir.disabled) return;
+            const logo = document.querySelector(".membrete-reporte img");
+            if (!logo.complete) {
+                await new Promise((resolver) => {
+                    logo.addEventListener("load", resolver, { once: true });
+                    logo.addEventListener("error", resolver, { once: true });
+                });
+            }
+            ui.campo("tituloReporteImpreso").textContent = activo.titulo;
+            ui.campo("fechaReporteImpreso").textContent = "Generado el " + ui.fecha(new Date());
+            window.print();
         });
         exportar.addEventListener("click", () => {
             if (exportar.disabled) return;

@@ -53,12 +53,12 @@ window.onLayoutReady = function () {
 
         tabla.innerHTML = items.map(p => `
             <tr>
-                <td>${esc(p.documento) || `<span class="text-muted">—</span>`}</td>
                 <td>${esc(p.nombres)}</td>
                 <td>${esc(p.apellidos)}</td>
                 <td>${p.edad}</td>
                 <td>${etiquetaSexo(p.sexo)}</td>
                 <td>${esc(p.telefono) || `<span class="text-muted">—</span>`}</td>
+                <td class="text-break">${esc(p.email) || `<span class="text-muted">—</span>`}</td>
                 <td>${p.activo
                     ? '<span class="badge bg-success">Activo</span>'
                     : '<span class="badge bg-secondary">Inactivo</span>'}</td>
@@ -66,6 +66,10 @@ window.onLayoutReady = function () {
                     <button class="btn btn-sm btn-outline-secondary" data-accion="expediente"
                             data-id="${p.id}" title="Expediente">
                         <i class="bi bi-folder2-open"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" data-accion="imprimir"
+                            data-id="${p.id}" title="Imprimir expediente" aria-label="Imprimir expediente">
+                        <i class="bi bi-printer" aria-hidden="true"></i>
                     </button>
                     <button class="btn btn-sm btn-outline-primary" data-accion="editar"
                             data-id="${p.id}" title="Editar">
@@ -86,7 +90,7 @@ window.onLayoutReady = function () {
 
         tabla.querySelectorAll("button[data-accion]").forEach(btn => {
             btn.addEventListener("click", () =>
-                manejarAccion(btn.dataset.accion, parseInt(btn.dataset.id)));
+                manejarAccion(btn.dataset.accion, parseInt(btn.dataset.id), btn));
         });
     }
 
@@ -162,7 +166,20 @@ window.onLayoutReady = function () {
     }
 
     // Acciones de la fila
-    async function manejarAccion(accion, id) {
+    let imprimiendo = false;
+    async function manejarAccion(accion, id, boton) {
+        if (accion === "imprimir") {
+            if (imprimiendo) return;
+            imprimiendo = boton.disabled = true;
+            try {
+                await FichaClinica.imprimirExpediente(id);
+            } catch (err) {
+                if (err.status !== 401) Toast.error("No se pudo imprimir el expediente: " + err.message);
+            } finally {
+                imprimiendo = boton.disabled = false;
+            }
+            return;
+        }
         if (accion === "expediente") {
             window.location.href = "historia-medica.html?pacienteId=" + id;
             return;
@@ -196,9 +213,25 @@ window.onLayoutReady = function () {
 
     // Modal: crear / editar
     document.getElementById("btnNuevo").addEventListener("click", abrirNuevo);
+    const nacimiento = document.getElementById("fechaNacimiento");
+    function esMenor() {
+        if (!nacimiento.value) return false;
+        const [anio, mes, dia] = nacimiento.value.split("-").map(Number);
+        const hoy = new Date();
+        return new Date(anio + 18, mes - 1, dia) > hoy;
+    }
+    function actualizarResponsable() {
+        const menor = esMenor();
+        document.getElementById("contactoEmergenciaNombre").required = menor;
+        document.getElementById("contactoEmergenciaTelefono").required = menor;
+        document.getElementById("etiquetaResponsable").textContent = menor ? "Nombre del responsable *" : "Contacto de emergencia";
+        document.getElementById("etiquetaTelefonoResponsable").textContent = menor ? "Teléfono del responsable *" : "Teléfono de emergencia";
+    }
+    nacimiento.addEventListener("change", actualizarResponsable);
 
     function abrirNuevo() {
         form.reset();
+        actualizarResponsable();
         document.getElementById("pacienteId").value = "";
         document.getElementById("tituloModal").textContent = "Nuevo paciente";
         document.getElementById("contenedorActivo").style.display = "none";
@@ -229,6 +262,7 @@ window.onLayoutReady = function () {
 
             document.getElementById("contenedorActivo").style.display = "block";
             document.getElementById("activo").checked = p.activo;
+            actualizarResponsable();
 
             ocultarErroresForm();
             modal.show();
@@ -268,6 +302,14 @@ window.onLayoutReady = function () {
         // Validación mínima en el cliente
         if (!body.nombres || !body.apellidos || !body.fechaNacimiento || !body.sexo) {
             mostrarErroresForm(["Nombres, apellidos, fecha de nacimiento y sexo son obligatorios."]);
+            return;
+        }
+        if (esMenor() && /^[0-9]{8}[\s-]?[0-9]$/.test(body.documento ?? "")) {
+            mostrarErroresForm(["El documento de un paciente menor de 18 años no puede ser un DUI."]);
+            return;
+        }
+        if (esMenor() && (!body.contactoEmergenciaNombre || !body.contactoEmergenciaTelefono)) {
+            mostrarErroresForm(["Completa el nombre y teléfono del responsable del paciente."]);
             return;
         }
 

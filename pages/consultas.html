@@ -8,17 +8,20 @@
     <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
-    <script src="../js/ayuda.js?v=1" defer></script>
+    <link rel="stylesheet" href="../css/ficha-clinica.css?v=3">
+    <link rel="stylesheet" href="../css/formularios-clinicos.css?v=2">
+    <script src="../js/ayuda.js?v=2" defer></script>
 </head>
 <body>
 
 <div id="app-layout"></div>
 
 <div id="app-contenido" style="display:none;">
-    <a class="btn btn-outline-secondary btn-sm mb-3" id="volverExpediente" hidden>Volver al expediente</a>
+    <h2 class="h4 mb-3" id="contextoPaciente" hidden></h2>
+    <div id="navegacionPaciente"></div>
 
     <!-- Filtros -->
-    <div class="card border-0 shadow-sm mb-3">
+    <div class="filtros-clinicos card border-0 shadow-sm mb-3">
         <div class="card-body">
             <div class="row g-2 align-items-end">
                 <div class="col-md-3">
@@ -103,84 +106,84 @@
 <!-- ══════════════════════════════════════════════
      Modal: Crear / Editar consulta
      ══════════════════════════════════════════════ -->
-<div class="modal fade" id="modalConsulta" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <form id="formConsulta" novalidate>
-                <div class="modal-header">
-                    <h5 class="modal-title" id="tituloModal">Nueva consulta</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <div class="modal-body">
-                    <input type="hidden" id="consultaId">
-
+<div class="modal fade" id="modalConsulta" tabindex="-1" aria-labelledby="tituloModal">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <form class="modal-content formulario-clinico" id="formConsulta" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="tituloModal">Nueva consulta</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="consultaId">
+                <div class="alert alert-danger d-none" id="erroresFormulario" role="alert"></div>
+                <fieldset class="formulario-bloque">
+                    <legend><i class="bi bi-calendar-event" aria-hidden="true"></i> Datos de la atención</legend>
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label">Paciente *</label>
+                            <label class="form-label" for="pacienteId">Paciente *</label>
                             <select class="form-select" id="pacienteId" required></select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Odontólogo *</label>
+                            <label class="form-label" for="odontologoId">Odontólogo *</label>
                             <select class="form-select" id="odontologoId" required></select>
                         </div>
-
                         <div class="col-md-6">
-                            <label class="form-label">Cita asociada (opcional)</label>
-                            <select class="form-select" id="citaId">
+                            <label class="form-label" for="citaId">Cita asociada <span class="text-muted fw-normal">(opcional)</span></label>
+                            <select class="form-select" id="citaId" aria-describedby="ayudaCitaConsulta">
                                 <option value="">Sin cita (consulta espontánea)</option>
                             </select>
-                            <small class="text-muted">
-                                Al guardar, la cita pasará automáticamente a "Atendida".
-                            </small>
+                            <div class="form-text" id="ayudaCitaConsulta">Si vinculas una cita al registrar la consulta, se marcará como atendida.</div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Fecha</label>
+                            <label class="form-label" for="fecha">Fecha y hora</label>
                             <input type="datetime-local" class="form-control" id="fecha">
                         </div>
-
+                    </div>
+                </fieldset>
+                <fieldset class="formulario-bloque">
+                    <legend><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i> Valoración clínica</legend>
+                    <div class="row g-3">
                         <div class="col-12">
-                            <label class="form-label">Motivo de consulta *</label>
-                            <input type="text" class="form-control" id="motivoConsulta"
-                                   maxlength="300" required>
+                            <label class="form-label" for="motivoConsulta">Motivo de consulta *</label>
+                            <input type="text" class="form-control" id="motivoConsulta" maxlength="300" required>
                         </div>
-
                         <div class="col-md-6">
-                            <label class="form-label">Diagnóstico</label>
+                            <label class="form-label" for="diagnostico">Diagnóstico</label>
                             <textarea class="form-control" id="diagnostico" rows="3"></textarea>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Procedimientos realizados</label>
+                            <label class="form-label" for="procedimientosRealizados">Procedimientos realizados</label>
                             <textarea class="form-control" id="procedimientosRealizados" rows="3"></textarea>
                         </div>
-
+                    </div>
+                </fieldset>
+                <fieldset class="formulario-bloque">
+                    <legend><i class="bi bi-journal-medical" aria-hidden="true"></i> Indicaciones y seguimiento</legend>
+                    <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label">Medicamentos</label>
+                            <label class="form-label" for="medicamentos">Medicamentos</label>
                             <textarea class="form-control" id="medicamentos" rows="2"></textarea>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Recomendaciones</label>
+                            <label class="form-label" for="recomendaciones">Recomendaciones</label>
                             <textarea class="form-control" id="recomendaciones" rows="2"></textarea>
                         </div>
-
                         <div class="col-12">
-                            <label class="form-label">Observaciones</label>
+                            <label class="form-label" for="observaciones">Observaciones</label>
                             <textarea class="form-control" id="observaciones" rows="2"></textarea>
                         </div>
                     </div>
-
-                    <div class="alert alert-danger mt-3 d-none" id="erroresFormulario"></div>
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-primary" id="btnGuardar">
-                        <span class="spinner-border spinner-border-sm d-none" id="spinnerGuardar"></span>
-                        <span id="textoGuardar">Guardar</span>
-                    </button>
-                </div>
-            </form>
-        </div>
+                </fieldset>
+            </div>
+            <div class="modal-footer formulario-pie">
+                <div class="d-flex flex-wrap gap-2 me-auto" id="accionesConsulta"></div>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary" id="btnGuardar">
+                    <span class="spinner-border spinner-border-sm d-none" id="spinnerGuardar"></span>
+                    <span id="textoGuardar">Guardar consulta</span>
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -190,7 +193,8 @@
 <script src="../js/auth.js"></script>
 <script src="../js/toast.js"></script>
 <script src="../js/layout.js?v=ayuda-1"></script>
-<script src="../js/consultas.js"></script>
+<script src="../js/ficha-clinica.js?v=4"></script>
+<script src="../js/consultas.js?v=7b"></script>
 <script>
     Layout.render({ seccion: "consultas", titulo: "Consultas" });
 </script>

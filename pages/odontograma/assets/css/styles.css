@@ -45,6 +45,10 @@
     min-width: 638px;
 }
 
+.odontogram-app .odontograma-temporal .tooth-row {
+    min-width: 398px;
+}
+
 .odontogram-app .tooth {
     flex: 1 1 0;
     min-width: 38px;
@@ -90,6 +94,15 @@
     height: auto;
 }
 
+.tooth-symbol {
+    overflow: visible;
+}
+
+.odontogram-app .tooth.bridge-start {
+    outline: 2px dashed var(--bs-primary);
+    outline-offset: -2px;
+}
+
 .odontogram-app .surf {
     cursor: pointer;
 }
@@ -109,6 +122,10 @@
     width: min(140px, 100%);
     margin: .5rem auto;
     line-height: 0;
+}
+
+.odontogram-app .preview-image-frame.abscess-position-picker {
+    cursor: crosshair;
 }
 
 .odontogram-app .preview-tooth {

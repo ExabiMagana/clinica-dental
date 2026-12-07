@@ -7,8 +7,9 @@
     <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
-    <link rel="stylesheet" href="odontograma/assets/css/styles.css">
-    <script src="../js/ayuda.js?v=1" defer></script>
+    <link rel="stylesheet" href="odontograma/assets/css/styles.css?v=4">
+    <script src="../js/ayuda.js?v=2" defer></script>
+    <link rel="stylesheet" href="../css/formularios-clinicos.css?v=2">
 </head>
 <body>
 <div id="app-layout"></div>
@@ -19,14 +20,16 @@
                 <h2 class="h4 mb-0" id="odontogramaPaciente"></h2>
                 <small class="text-muted" id="odontogramaVersion"></small>
             </div>
-            <a class="btn btn-sm btn-outline-secondary" href="pacientes.html" id="volverExpediente">
-                <i class="bi bi-arrow-left" aria-hidden="true"></i> <span id="textoVolverExpediente">Volver a pacientes</span>
+            <a class="btn btn-sm btn-outline-secondary" href="pacientes.html">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a pacientes
             </a>
         </div>
 
+        <div id="navegacionPaciente"></div>
+
         <p class="alert alert-secondary py-2" id="odontogramaMensaje" role="status">Cargando odontograma…</p>
 
-        <section class="card border-0 shadow-sm mb-3" id="odontogramaControles" aria-labelledby="tituloVersiones" hidden>
+        <section class="card border-0 shadow-sm mb-3 formulario-en-linea" id="odontogramaControles" aria-labelledby="tituloVersiones" hidden>
             <h2 class="card-header bg-white fs-6 fw-normal" id="tituloVersiones">Versiones del odontograma</h2>
             <div class="card-body">
                 <div class="row g-2 align-items-end">
@@ -43,6 +46,11 @@
                             </button>
                         </div>
                     </div>
+                </div>
+                <div class="form-check mt-3" id="selectorDenticion" hidden>
+                    <input type="checkbox" class="form-check-input" id="denticion" aria-describedby="ayudaDenticion">
+                    <label for="denticion" class="form-check-label">Cambiar a dentición permanente</label>
+                    <div class="form-text" id="ayudaDenticion">Al guardar, la dentición temporal quedará en el historial.</div>
                 </div>
                 <div id="resultadoComparacion" class="small mt-3 bg-light border rounded p-2" aria-live="polite"></div>
                 <div class="mt-3">
@@ -69,7 +77,7 @@
                     <div class="card-body">
                         <div id="tool-palette" class="tool-palette flex-wrap gap-2 mb-3" data-odontogram-palette aria-label="Condiciones dentales"></div>
                         <p class="d-lg-none small text-muted mb-2">Desliza hacia los lados para ver todos los dientes.</p>
-                        <div class="odontogram border rounded bg-light" id="dental-map" data-odontogram role="group" aria-label="Dientes permanentes" tabindex="0"></div>
+                        <div class="odontogram border rounded bg-light" id="dental-map" data-odontogram role="group" aria-label="Mapa dental" tabindex="0"></div>
                         <ul class="list-inline small text-muted mb-0 mt-3" aria-label="Caras del diente">
                             <li class="list-inline-item"><strong>V</strong> Vestibular</li>
                             <li class="list-inline-item"><strong>L</strong> Lingual / palatina</li>
@@ -91,6 +99,14 @@
                             <select class="form-select mb-2" id="estadoDental"></select>
                             <label class="form-label mb-1" for="notaDental">Observación del diente</label>
                             <textarea class="form-control" id="notaDental" maxlength="300" rows="2"></textarea>
+                            <div id="padecimientoPersonalizadoPanel" class="mt-3" hidden>
+                                <label class="form-label mb-1" for="padecimientoPersonalizado">Padecimiento personalizado</label>
+                                <textarea class="form-control" id="padecimientoPersonalizado" maxlength="300" rows="2"></textarea>
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    <button class="btn btn-sm btn-outline-primary" id="guardarPadecimientoPersonalizado" type="button">Guardar descripción</button>
+                                    <button class="btn btn-sm btn-outline-danger" id="eliminarPadecimientoPersonalizado" type="button">Eliminar</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -105,7 +121,8 @@
 <script>
     Layout.render({ seccion: "pacientes", titulo: "Odontograma" });
 </script>
-<script src="odontograma/assets/js/app.js"></script>
-<script src="../js/odontograma.js"></script>
+<script src="../js/ficha-clinica.js?v=4"></script>
+<script src="odontograma/assets/js/app.js?v=5"></script>
+<script src="../js/odontograma.js?v=7b"></script>
 </body>
 </html>

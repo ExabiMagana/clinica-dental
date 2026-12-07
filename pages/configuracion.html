@@ -8,16 +8,18 @@
     <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
     <script src="../js/ayuda.js?v=1" defer></script>
+    <link rel="stylesheet" href="../css/formularios-clinicos.css?v=2">
 </head>
 <body>
 <div id="app-layout"></div>
 <div id="app-contenido" hidden>
     <section class="card border-0 shadow-sm mb-3"><div class="card-body"><h2 class="h5">Mi perfil</h2><dl id="miPerfil" class="mb-0" aria-live="polite">Cargando…</dl></div></section>
-    <section class="card border-0 shadow-sm" id="seguridad" hidden><div class="card-body"><h2 class="h5">Cambiar contraseña</h2><form id="formPassword">
+    <section class="card border-0 shadow-sm formulario-en-linea" id="seguridad" hidden><div class="card-body"><h2 class="h5">Cambiar contraseña</h2><form id="formPassword" class="formulario-bloque">
+        <fieldset><legend class="h6">Datos de acceso</legend>
     <label class="form-label">Contraseña actual<input class="form-control" name="passwordActual" type="password" required autocomplete="current-password"></label>
         <label class="form-label">Nueva contraseña<input class="form-control" name="passwordNueva" type="password" required minlength="8" autocomplete="new-password"></label>
         <div>
-        <button type="submit" class="btn btn-primary">Cambiar contraseña</button></div></form></div></section>
+        <button type="submit" class="btn btn-primary">Cambiar contraseña</button></div></fieldset></form></div></section>
 </div>
 <script src="../js/bootstrap/bootstrap.bundle.min.js"></script>
 <script src="../js/config.js"></script>

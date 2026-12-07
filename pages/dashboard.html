@@ -18,6 +18,7 @@
 <!-- Contenido específico de esta página. -->
 <div id="app-contenido" style="display:none;">
     <div id="alertaError" class="alert alert-danger d-none" role="alert"></div>
+    <p class="small text-muted mb-3" id="alcanceDashboard" hidden>El resumen y los gráficos muestran tu actividad y los pacientes vinculados a tus citas o consultas.</p>
 
     <!-- Fila 1: tarjetas principales -->
     <div class="row g-3 mb-4">
@@ -165,6 +166,7 @@
         if (usuario) {
             document.getElementById("saludoNombre").textContent = usuario.nombreCompleto;
             document.getElementById("saludoRol").textContent = usuario.rol;
+            document.getElementById("alcanceDashboard").hidden = usuario.rol !== "Odontologo";
         }
 
         cargarResumen();

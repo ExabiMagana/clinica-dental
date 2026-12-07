@@ -7,13 +7,15 @@
     <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
-    <link rel="stylesheet" href="../css/reportes.css">
+    <link rel="stylesheet" href="../css/reportes.css?v=2">
     <script src="../js/ayuda.js?v=1" defer></script>
+    <link rel="stylesheet" href="../css/formularios-clinicos.css?v=2">
 </head>
 <body>
 <div id="app-layout"></div>
 <div id="app-contenido" hidden>
-    <form id="filtros" class="card border-0 shadow-sm mb-3" aria-label="Filtros de reportes">
+    <p class="small text-muted mb-3" id="alcanceReporte" hidden>Estos reportes muestran tu actividad y los pacientes vinculados a tus citas o consultas. Los tratamientos se incluyen cuando están vinculados a una consulta tuya.</p>
+    <form id="filtros" class="filtros-clinicos card border-0 shadow-sm mb-3" aria-label="Filtros de reportes">
         <div class="card-body">
             <div class="row g-2 align-items-end">
                 <div class="col-sm-6 col-xl-3">
@@ -52,6 +54,14 @@
             </button>
         </div>
     </div>
+    <header class="membrete-reporte d-none d-print-flex">
+        <img src="../img/logo-clinica-julio-salinas.jpg" alt="Clínica Dental Dr. Julio Salinas" width="816" height="352">
+        <div>
+            <p class="mb-1">Reporte de gestión clínica</p>
+            <h1 id="tituloReporteImpreso"></h1>
+            <small id="fechaReporteImpreso"></small>
+        </div>
+    </header>
     <div class="tab-content" id="resultado"></div>
 
 </div>
@@ -63,7 +73,7 @@
 <script src="../js/layout.js?v=ayuda-1"></script>
 <script src="../js/modulos.js"></script>
 <script src="../js/graficos-reportes.js"></script>
-<script src="../js/reportes.js"></script>
+<script src="../js/reportes.js?v=3"></script>
 <script>
     Layout.render({ seccion: "reportes", titulo: "Reportes" });
 </script>

@@ -1,0 +1,121 @@
+.formulario-clinico {
+    --formulario-marino: var(--clinica-marino, #202d70);
+    --formulario-fondo: var(--clinica-fondo, #f1f5fa);
+}
+
+.dialogo-clinico {
+    width: min(48rem, calc(100% - 1rem));
+    max-height: calc(100dvh - 1rem);
+    color: var(--bs-body-color);
+}
+
+.dialogo-clinico-breve {
+    width: min(32rem, calc(100% - 1rem));
+}
+
+.dialogo-clinico::backdrop {
+    background: rgba(0, 0, 0, .5);
+}
+
+.dialogo-clinico .formulario-clinico {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 1rem);
+}
+
+.formulario-clinico .modal-header {
+    border-top: .25rem solid var(--formulario-marino);
+    color: var(--formulario-marino);
+}
+
+.dialogo-clinico .modal-header,
+.dialogo-clinico .modal-body,
+.dialogo-clinico .modal-footer {
+    padding: 1rem 1.25rem;
+}
+
+.dialogo-clinico .modal-header {
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.dialogo-clinico .modal-footer {
+    border-top: 1px solid var(--bs-border-color);
+    gap: .5rem;
+}
+
+.dialogo-clinico .modal-footer > * {
+    margin: 0;
+}
+
+.filtros-clinicos,
+.formulario-en-linea {
+    border-top: .2rem solid var(--clinica-marino) !important;
+}
+
+.filtros-clinicos .form-label,
+.formulario-en-linea .form-label {
+    font-weight: 500;
+}
+
+.formulario-clinico .modal-body {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.formulario-bloque {
+    min-width: 0;
+    padding: .85rem 1rem 1rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+}
+
+.formulario-bloque + .formulario-bloque {
+    margin-top: 1rem;
+}
+
+.formulario-bloque legend {
+    float: none;
+    width: auto;
+    max-width: 100%;
+    padding-inline: .45rem;
+    margin-bottom: .3rem;
+    color: var(--formulario-marino);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.formulario-bloque legend i {
+    margin-right: .25rem;
+}
+
+.formulario-bloque .form-label {
+    margin-bottom: .3rem;
+    font-weight: 500;
+}
+
+.formulario-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.formulario-campos > :is(.d-block, .form-check),
+.formulario-campos > :only-child { grid-column: 1 / -1; }
+
+.formulario-pie {
+    flex-shrink: 0;
+    background: var(--formulario-fondo);
+}
+
+.formulario-pie > div:empty {
+    display: none !important;
+}
+
+@media (max-width: 575.98px) {
+    .formulario-clinico .modal-body { padding: .75rem; }
+    .dialogo-clinico .modal-header,
+    .dialogo-clinico .modal-footer { padding: .75rem; }
+    .formulario-bloque { padding-inline: .75rem; }
+    .formulario-pie > div { flex: 0 0 calc(100% - .5rem); }
+    .formulario-campos { grid-template-columns: minmax(0, 1fr); }
+}

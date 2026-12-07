@@ -10,7 +10,7 @@ window.onLayoutReady = async () => {
         const pacientes = await Api.listarPacientes();
         const nombre = (item) => item.nombres + " " + item.apellidos;
         ui.llenar(filtros.elements.pacienteId, pacientes, nombre, "Todos");
-        ui.expediente(pacientes, filtros.elements.pacienteId);
+        ui.expediente(pacientes, filtros.elements.pacienteId, "archivos");
         const recargar = ui.listado({
             ruta, filtros,
             alternativa: (params) => params.has("pacienteId") && params.size === 2

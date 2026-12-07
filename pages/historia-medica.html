@@ -8,7 +8,9 @@
     <link rel="stylesheet" href="../css/bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="../lib/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/estilos.css?v=ayuda-1">
-    <script src="../js/ayuda.js?v=1" defer></script>
+    <link rel="stylesheet" href="../css/ficha-clinica.css?v=3">
+    <script src="../js/ayuda.js?v=2" defer></script>
+    <link rel="stylesheet" href="../css/formularios-clinicos.css?v=2">
 </head>
 <body>
 
@@ -21,27 +23,29 @@
             <h4 class="mb-0" id="tituloPaciente">Historia Médica</h4>
             <small class="text-muted" id="subtituloPaciente">—</small>
         </div>
-        <a href="pacientes.html" class="btn btn-outline-secondary btn-sm">
-            <i class="bi bi-arrow-left"></i> Volver a pacientes
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="pacientes.html" class="btn btn-outline-secondary btn-sm">Volver a pacientes</a>
+            <button class="btn btn-outline-primary btn-sm" id="imprimirExpediente" type="button" disabled>
+                <i class="bi bi-printer" aria-hidden="true"></i> Imprimir expediente
+            </button>
+        </div>
     </div>
 
     <div id="alertaError" class="alert alert-danger d-none"></div>
-    <nav id="enlacesExpediente" class="d-none flex-wrap gap-2 mb-3" aria-label="Expediente">
-        <a href="odontograma.html" class="btn btn-outline-primary btn-sm">Odontograma</a>
-        <a href="consultas.html" class="btn btn-outline-primary btn-sm">Consultas</a>
-        <a href="tratamientos.html" class="btn btn-outline-primary btn-sm">Tratamientos</a>
-        <a href="archivos.html" class="btn btn-outline-primary btn-sm">Archivos</a>
-    </nav>
+    <div id="navegacionPaciente"></div>
 
     <!-- Observaciones generales -->
     <div class="card border-0 shadow-sm mb-3">
         <div class="card-body">
-            <label class="form-label fw-semibold">Observaciones generales</label>
-            <textarea class="form-control" id="observacionesGenerales" rows="3"
+            <label class="form-label fw-semibold" for="observacionesGenerales">Historia médica narrativa</label>
+            <textarea class="form-control" id="observacionesGenerales" rows="3" maxlength="2000"
                       placeholder="Notas generales sobre el estado médico del paciente"></textarea>
         </div>
     </div>
+    <section class="card border-0 shadow-sm mb-3 formulario-en-linea" id="fichaClinica" hidden>
+        <h2 class="card-header bg-white h6 mb-0">Ficha odontológica</h2>
+        <div class="card-body row g-3" id="camposFicha"></div>
+    </section>
 
     <!-- Preguntas dinámicas -->
     <div id="contenedorPreguntas">
@@ -71,7 +75,9 @@
 <script src="../js/auth.js"></script>
 <script src="../js/toast.js"></script>
 <script src="../js/layout.js?v=ayuda-1"></script>
-<script src="../js/historia-medica.js"></script>
+<script src="../js/ficha-clinica.js?v=5"></script>
+<script src="odontograma/assets/js/app.js?v=4"></script>
+<script src="../js/historia-medica.js?v=8"></script>
 <script>
     Layout.render({ seccion: "pacientes", titulo: "Historia Médica" });
 </script>

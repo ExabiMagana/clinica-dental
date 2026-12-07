@@ -20,6 +20,8 @@ window.onLayoutReady = function () {
     const selectCita = document.getElementById("citaId");
     const selectFiltroPaciente = document.getElementById("filtroPaciente");
     const pacienteExpediente = Number(new URLSearchParams(location.search).get("pacienteId"));
+    const consultaEnlace = Number(new URLSearchParams(location.search).get("consultaId"));
+    const accionesConsulta = document.getElementById("accionesConsulta");
     const puedeEditar = ["Administrador", "Odontologo"].includes(Api.getUsuario()?.rol);
     const btnNueva = document.getElementById("btnNueva");
     const btnGuardar = form.querySelector('[type="submit"]');
@@ -215,6 +217,7 @@ window.onLayoutReady = function () {
 
     function abrirNueva() {
         form.reset();
+        accionesConsulta.replaceChildren();
         document.getElementById("consultaId").value = "";
         document.getElementById("tituloModal").textContent = "Nueva consulta";
         ocultarErrores();
@@ -304,6 +307,23 @@ window.onLayoutReady = function () {
     async function abrirEditar(id) {
         try {
             const c = await Api.get("/consultas/" + id);
+            const enlaceOdontograma = FichaClinica.enlace("odontograma", "Odontograma", { pacienteId: c.pacienteId, consultaId: c.id });
+            const enlaceTratamientos = FichaClinica.enlace("tratamientos", puedeEditar ? "Agregar tratamiento" : "Tratamientos",
+                { pacienteId: c.pacienteId, consultaId: c.id, ...(puedeEditar ? { nuevo: 1 } : {}) });
+            const imprimir = document.createElement("button");
+            imprimir.type = "button";
+            imprimir.className = "btn btn-sm btn-outline-primary";
+            imprimir.textContent = "Imprimir consulta";
+            const apellidos = pacientesCache.find((paciente) => paciente.id === c.pacienteId)?.apellidos;
+            imprimir.addEventListener("click", () => FichaClinica.imprimir("Ficha de consulta odontológica", [
+                ["Paciente", c.pacienteNombre], ["Odontólogo", c.odontologoNombre],
+                ["Fecha", formatearFecha(c.fecha)], ["Consulta", "#" + c.id]
+            ], [
+                ["Motivo", c.motivoConsulta], ["Diagnóstico", c.diagnostico],
+                ["Procedimientos realizados", c.procedimientosRealizados], ["Recomendaciones", c.recomendaciones],
+                ["Medicamentos", c.medicamentos], ["Observaciones", c.observaciones]
+            ], null, apellidos));
+            accionesConsulta.replaceChildren(imprimir, enlaceOdontograma, enlaceTratamientos);
 
             document.getElementById("tituloModal").textContent = puedeEditar ? "Editar consulta" : "Detalle de consulta";
             document.getElementById("consultaId").value = c.id;
@@ -424,7 +444,7 @@ window.onLayoutReady = function () {
         } finally {
             btn.disabled = false;
             spinner.classList.add("d-none");
-            texto.textContent = "Guardar";
+            texto.textContent = "Guardar consulta";
         }
     });
 
@@ -525,9 +545,13 @@ window.onLayoutReady = function () {
     (async () => {
         await cargarCatalogos();
         if (Number.isSafeInteger(pacienteExpediente) && pacienteExpediente > 0) {
-            const enlace = document.getElementById("volverExpediente");
-            enlace.href = "historia-medica.html?pacienteId=" + pacienteExpediente;
-            enlace.hidden = false;
+            const paciente = pacientesCache.find((item) => item.id === pacienteExpediente);
+            if (paciente) {
+                const titulo = document.getElementById("contextoPaciente");
+                titulo.textContent = [paciente.nombres, paciente.apellidos].join(" ");
+                titulo.hidden = false;
+            }
+            document.getElementById("navegacionPaciente").replaceChildren(FichaClinica.navegacion(pacienteExpediente, "consultas"));
             selectFiltroPaciente.value = pacienteExpediente;
             estado.filtros.pacienteId = String(pacienteExpediente);
             for (const campo of ["desde", "hasta"]) estado.filtros[campo] = "";
@@ -535,5 +559,6 @@ window.onLayoutReady = function () {
             document.getElementById("filtroHasta").value = "";
         }
         cargar();
+        if (Number.isSafeInteger(consultaEnlace) && consultaEnlace > 0) abrirEditar(consultaEnlace);
     })();
 };

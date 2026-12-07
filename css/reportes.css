@@ -1,4 +1,5 @@
 @media print {
+    @page { margin: 13mm; }
     .sidebar,
     .topbar,
     #filtros {
@@ -16,9 +17,36 @@
         padding: 0;
     }
 
+    .membrete-reporte {
+        align-items: center;
+        justify-content: space-between;
+        gap: 12pt;
+        margin-bottom: 12pt;
+        padding-bottom: 8pt;
+        border-bottom: 2pt solid #202d70;
+        color: #202d70;
+        break-inside: avoid;
+    }
+
+    .membrete-reporte img { width: 140pt; max-width: 42%; height: auto; }
+    .membrete-reporte > div { text-align: right; }
+    .membrete-reporte h1 { font-size: 18pt; margin: 0 0 2pt; }
+
     #resultado .card {
         box-shadow: none !important;
+        border: 1px solid #c6d6e9 !important;
     }
+
+    #resultado .card-header,
+    #resultado .table-light th {
+        background: #eff4fb !important;
+        color: #202d70;
+        print-color-adjust: exact;
+    }
+
+    #resultado :is(h2, h3) { break-after: avoid; }
+    #resultado thead { display: table-header-group; }
+    #resultado .table { font-size: 9pt; }
 
     #resultado .table-responsive {
         overflow: visible;
